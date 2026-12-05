@@ -1,0 +1,68 @@
+
+@HostAddress = http://localhost:5243
+@host = http://localhost:5243
+
+### 
+GET {{HostAddress}}/api/messages
+Accept: application/json
+
+### 
+GET {{HostAddress}}/api/messages/1
+Accept: application/json
+
+### 
+GET {{HostAddress}}/api/messages/from/john@gmail.com
+Accept: application/json
+
+### 
+POST {{HostAddress}}/api/messages
+Content-Type: application/json
+
+{
+  "from": "john@gmail.com",
+  "text": "Hello! How are you?",
+  "to": "anna@gmail.com",
+  "delivered": true
+}
+
+### 
+POST {{HostAddress}}/api/messages
+Content-Type: application/json
+
+{
+  "from": "john1@gmail.com",
+  "text": "Hello, World! Bye"
+}
+### 
+DELETE {{HostAddress}}/api/messages/2
+
+###
+GET {{host}}/api/messages/filter?from=john@gmail.com&date=2026-11-29
+
+###
+GET {{host}}/api/messages/filter?from=john1@gmail.com&date=2026-11-29
+
+###
+GET {{host}}/api/messages/filter?from=john@gmail.com&date=2026-11-28
+
+###
+GET {{host}}/api/messages/filter?text=Bye
+
+
+### 
+GET {{host}}/api/messages/filter?to=anna@gmail.com
+
+### 
+GET {{host}}/api/messages/filter?delivered=true
+
+### 
+GET {{host}}/api/messages/filter?delivered=false
+
+### 
+GET {{host}}/api/messages/filter?from=john@gmail.com&to=anna@gmail.com
+
+### 
+GET {{host}}/api/messages/filter?to=anna@gmail.com&delivered=true
+
+### 
+GET {{host}}/api/messages/filter?from=john@gmail.com&to=anna@gmail.com&delivered=true&text=Hello
